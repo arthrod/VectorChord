@@ -80,7 +80,7 @@ def create_connection(url, nprob, epsilon):
     conn.execute(f"SET vchordrq.probes={nprob}")
     conn.execute(f"SET vchordrq.epsilon={epsilon}")
     try:
-        conn.execute(f"SELECT vchordrq_prewarm('{args.name}_embedding_idx'::regclass)")
+        conn.execute("SELECT vchordrq_prewarm(?::regclass)", ('{0}_embedding_idx'.format(args.name), ))
     except Exception:
         pass
     register_vector(conn)
@@ -113,8 +113,6 @@ def process_batch(args):
 
     # Create a new connection for this process
     conn = create_connection(url, nprob, epsilon)
-
-    hits = 0
     results = []
 
     for query, ground_truth in zip(batch_queries, batch_answers):

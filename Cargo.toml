@@ -57,7 +57,7 @@ edition = "2024"
 [workspace.dependencies]
 half = { version = "2.6.0", features = ["zerocopy"] }
 paste = "1"
-rand = "0.9.1"
+rand = "0.9.3"
 seq-macro = "0.3.6"
 serde = { version = "1", features = ["derive"] }
 validator = { version = "0.20.0", features = ["derive"] }
